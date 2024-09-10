@@ -1,6 +1,6 @@
 import { Transition, TransitionChild, Dialog, DialogPanel } from "@headlessui/react";
 import { Fragment } from "react/jsx-runtime";
-import { Crosshair, Menu, Settings, Shell } from "lucide-react";
+import { Crosshair, FileBox, Menu, Settings, Shell } from "lucide-react";
 import { NavLink } from "react-router-dom";
 import authService from "../services/auth.service";
 import { useState } from "react";
@@ -104,8 +104,23 @@ const Sidebar_component = () => {
                             <span className="ml-3 font-semibold">CT Mounter</span>
                         </NavLink>
                     </li>
+                    {/* เพิ่มมา */}
+                    <li className="my-px">
+                        <NavLink
+                            to="/settings/config"
+                            className={({ isActive }) =>
+                                isActive ? ' group is-active flex flex-row items-center h-10 px-3 rounded-lg text-blue-800 bg-blue-100'
+                                    : 'flex flex-row items-center h-10 px-3 rounded-lg text-blue-300 hover:bg-blue-100 hover:text-blue-500'
+                            }
+                        >
+                            <span className="group-[.is-active]:text-blue-300" >
+                                <FileBox size={24} />
+                            </span>
+                            <span className="ml-3 font-semibold">Config</span>
+                        </NavLink>
+                    </li>
 
-
+                    {/* Account */}
                     <li className="my-px">
                         <span className="flex font-medium text-sm text-white px-4 my-4 uppercase">Account</span>
                     </li>

@@ -25,6 +25,7 @@ export const toastOpt = {
 
 const LoadSetting = (data: IMFG) => {
     return API.get(`LoadSetting?factory=${data.factory}&production=${data.production}&line=${data.line}`).then(res => {
+        console.log(res)
         if (res.statusText === "OK" && res.data.result) {
             return res.data.data
         }

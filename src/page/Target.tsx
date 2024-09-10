@@ -184,7 +184,6 @@ const TargetPage = () => {
                                         <PackageOpenIcon size={128} />
                                         No Data..
                                     </div>
-
                                 </div>
                         }
                     </div>
@@ -311,7 +310,6 @@ const FormTarget: React.FC<{ data: ILoadTarget, i: number, }> = ({ data, i }) =>
                             </div>
                         </div>
                     </div>
-
                 </div>
                 <div className={`flex gap-x-1 items-center justify-between  p-1 px-2 group  ${errors.root ? "isError bg-red-500" : isDirty ? "isDirty bg-yellow-100" : "bg-none"}`}>
                     <div>

@@ -9,6 +9,7 @@ import authService from './services/auth.service';
 import LoginPage from './page/Login';
 import { Navigate } from 'react-router-dom';
 import TargetPage from './page/Target';
+import Config from './page/Config';
 function App() {
   const acc = authService.getCurrentUser();
   const authPath = createBrowserRouter([
@@ -26,6 +27,12 @@ function App() {
         {
           path: "/settings/ct",
           element: <MounterCTPage />,
+        }
+        ,
+        // เพิ่มมา
+        {
+          path: "/settings/config",
+          element: <Config />,
         }
       ]
     },

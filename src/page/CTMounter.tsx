@@ -175,7 +175,6 @@ const MounterCTPage = () => {
                             </div>
                         </div>
                     </div>
-
                     <div className="flex-1 overflow-auto">
                         {
                             targetDataGrouped.length > 0 ? targetDataGrouped.map(m =>
@@ -192,7 +191,6 @@ const MounterCTPage = () => {
                                         <PackageOpenIcon size={128} />
                                         No Data..
                                     </div>
-
                                 </div>
                         }
                     </div>
