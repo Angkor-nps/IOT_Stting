@@ -12,6 +12,7 @@ import authService from "../services/auth.service";
 import { IUserAccount } from "../tools/encodeDecode";
 
 const user:IUserAccount = authService.getCurrentUser();
+
 const CTEditor: React.FC<{ isOpen: boolean; setIsOpen: (value: boolean) => void; children: React.ReactNode, screenHeight?: 'h-full' }> = ({ isOpen, setIsOpen, children, screenHeight }) => {
     function closeModal() {
         setIsOpen(false)
@@ -77,6 +78,7 @@ export const NewForm: React.FC<{ factoryData: IGroupFactory[]; setIsOpen: (value
             required: true
         }
     });
+    
     const prods = useMemo(() => {
         setValue("production", "")
         if (factoryData.length > 0 && watch("factory") != 'none') {
@@ -87,6 +89,7 @@ export const NewForm: React.FC<{ factoryData: IGroupFactory[]; setIsOpen: (value
             return
         }
     }, [watch("factory"), factoryData])
+
     const lines = useMemo(() => {
         setValue("line", "")
         if (prods && watch("production") != 'none') {
@@ -97,6 +100,7 @@ export const NewForm: React.FC<{ factoryData: IGroupFactory[]; setIsOpen: (value
             return
         }
     }, [watch("production"), prods])
+
     const onSubmit: SubmitHandler<IMachineAllByID> = async (data) => {
         const res = await API.InsertTarget({ ...data, emp: user.user })
         if (res) {
@@ -213,9 +217,8 @@ export const ModifyForm: React.FC<{ factoryData: IGroupFactory[]; setIsOpen: (va
         rules: {
             required: true
         }
-
-
     });
+
     const prods = useMemo(() => {
         data ? setValue("production", data.production) : setValue("production", "")
         if (factoryData.length > 0 && watch("factory") != 'none') {
@@ -226,6 +229,7 @@ export const ModifyForm: React.FC<{ factoryData: IGroupFactory[]; setIsOpen: (va
             return
         }
     }, [watch("factory"), factoryData, data])
+
     const lines = useMemo(() => {
         data ? setValue("line", data.line) : setValue("line", "")
         if (prods && watch("production") != 'none') {
@@ -236,6 +240,7 @@ export const ModifyForm: React.FC<{ factoryData: IGroupFactory[]; setIsOpen: (va
             return
         }
     }, [watch("production"), prods])
+
     const onSubmit: SubmitHandler<IMachineAllByID> = async (data) => {
         const res = await API.UpdateMC({ ...data, emp: user.user })
         if (res) {

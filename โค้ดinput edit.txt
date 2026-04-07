@@ -1,0 +1,265 @@
+แบบ input ข้อความ
+{/* row 3 */}
+                    <div className="flex gap-2 items-center">
+                      <UserRoundCog
+                        size={20}
+                        className="text-green-500 p-0.5 rounded bg-green-200"
+                      />
+                      <span className="text-[#2563EB]">
+                        Username_Authen : {useUsername ? "True" : "False"}
+                      </span>
+                    </div>
+
+                    <div className="flex gap-2 items-center">
+                      <KeySquare
+                        size={20}
+                        className="text-green-500 p-0.5 rounded bg-green-200"
+                      />
+                      <span className="text-[#2563EB]">
+                        Password_Authen : {usePassword ? "True" : "False"}
+                      </span>
+                    </div>
+                    <div className="flex gap-2 items-center">
+                      <GlobeLock
+                        size={20}
+                        className="text-green-500 p-0.5 rounded bg-green-200"
+                      />
+                      <span className="text-[#2563EB]">
+                        Domain_Authen : {useDomain ? "True" : "False"}
+                      </span>
+                    </div>
+
+                    {/* row 4 */}
+                    <div className="flex gap-2 items-center">
+                      <UserRoundCog
+                        size={20}
+                        className="text-green-500 p-0.5 rounded bg-green-200"
+                      />
+                      <span className="text-[#2563EB]">User_name :</span>
+                      <input
+                        {...register("user_name")}
+                        onInput={(e) =>
+                          e.currentTarget.value != ""
+                            ? (console.log("have", e.currentTarget.value),
+                              setValue("use_username", true, {
+                                shouldDirty: true,
+                              }))
+                            : (console.log("No", e.currentTarget.value),
+                              setValue("use_username", false, {
+                                shouldDirty: true,
+                              }))
+                        }
+                        type="text"
+                        className="text-[#3771ee] border rounded p-1"
+                      />
+                    </div>
+
+                    <div className="flex gap-2 items-center">
+                      <KeySquare
+                        size={20}
+                        className="text-green-500 p-0.5 rounded bg-green-200"
+                      />
+                      <span className="text-[#2563EB]">Password :</span>
+                      <input
+                        {...register("password")}
+                        onInput={(e) =>
+                          e.currentTarget.value != ""
+                            ? (console.log("have", e.currentTarget.value),
+                              setValue("use_password", true, {
+                                shouldDirty: true,
+                              }))
+                            : (console.log("No", e.currentTarget.value),
+                              setValue("use_password", false, {
+                                shouldDirty: true,
+                              }))
+                        }
+                        type="text"
+                        className="text-[#2563EB] border rounded p-1"
+                      />
+                    </div>
+
+                    <div className="flex gap-2 items-center">
+                      <GlobeLock
+                        size={20}
+                        className="text-green-500 p-0.5 rounded bg-green-200"
+                      />
+                      <span className="text-[#2563EB]">Domain_name :</span>
+                      <input
+                        {...register("domain_name")}
+                        onInput={(e) =>
+                          e.currentTarget.value != ""
+                            ? (console.log("have", e.currentTarget.value),
+                              setValue("use_domain", true, {
+                                shouldDirty: true,
+                              }))
+                            : (console.log("No", e.currentTarget.value),
+                              setValue("use_domain", false, {
+                                shouldDirty: true,
+                              }))
+                        }
+                        type="text"
+                        className="text-[#2563EB] border rounded p-1"
+                      />
+                    </div>
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+แบบ select true false
+
+// const useUsername = watch("use_username");
+// const usePassword = watch("use_password");
+// const useDomain = watch("use_domain");
+// var regexPattern = new RegExp("true");
+
+ใส่ใน submit
+// if (!data.use_username) {
+    //   data.user_name = "";
+    // }
+
+    // if (!data.use_password) {
+    //   data.password = "";
+    // }
+
+    // if (!data.use_domain) {
+    //   data.domain_name = "";
+    // }
+
+{/* Row 3 */}
+                    {/* <div className="flex gap-2 items-center">
+                      <UserRoundCog
+                        size={20}
+                        className="text-green-500 p-0.5 rounded bg-green-200"
+                      />
+                      <span className="text-[#2563EB]">Username_Authen :</span>
+                      <select
+                        {...register("use_username", {
+                          onChange: (e) => {
+                            const value = e.target.value;
+                            if (value === "false") {
+                              setValue("user_name", "");
+                            }
+                          },
+                        })}
+                  
+                        className="border rounded p-1"
+                      >
+                        <option  value="true">
+                          true
+                        </option>
+                        <option  value="false">
+                          false
+                        </option>
+                      </select>
+                    </div>
+
+                    <div className="flex gap-2 items-center">
+                      <KeySquare
+                        size={20}
+                        className="text-green-500 p-0.5 rounded bg-green-200"
+                      />
+                      <span className="text-[#2563EB]">Password_Authen :</span>
+                      <select
+                        {...register("use_password", {
+                          onChange: (e) => {
+                            const value = e.target.value;
+                            if (value === "false") {
+                              setValue("password", "");
+                            }
+                          },
+                        })}
+                        className="border rounded p-1"
+                      >
+                        <option value="true">
+                          true
+                        </option>
+                        <option value="false">
+                          false
+                        </option>
+                      </select>
+                    </div>
+
+                    <div className="flex gap-2 items-center">
+                      <GlobeLock
+                        size={20}
+                        className="text-green-500 p-0.5 rounded bg-green-200"
+                      />
+                      <span className="text-[#2563EB]">Domain_Authen :</span>
+                      <select
+                      {...register("use_domain", {
+                        onChange: (e) => {
+                          const value = e.target.value;
+                          if (value === "false") {
+                            setValue("domain_name", "");
+                          }
+                        },
+                      })}
+                        className="border rounded p-1"
+                      >
+                        <option  value="true">
+                          true
+                        </option>
+                        <option  value="false">
+                          false
+                        </option>
+                      </select>
+                    </div> */}
+
+                    {/* Row4 */}
+                    {/* <div className="flex gap-2 items-center">
+                      <UserRoundCog
+                        size={20}
+                        className="text-green-500 p-0.5 rounded bg-green-200"
+                      />
+                      <span className="text-[#2563EB]">
+                        User_name :
+                        {errors.user_name && (
+                          <span className="text-red-600 ps-1">Required</span>
+                        )}
+                      </span>
+                      <input
+                        {...register("user_name")}
+                        type="text"
+                        className="text-[#3771ee] border rounded p-1"
+                        disabled={!regexPattern.test(useUsername.toString())}
+                      />
+                    </div>
+
+                    
+                    <div className="flex gap-2 items-center">
+                      <KeySquare
+                        size={20}
+                        className="text-green-500 p-0.5 rounded bg-green-200"
+                      />
+                      <span className="text-[#2563EB]">
+                        Password :
+                        {errors.password && (
+                          <span className="text-red-500 ps-1">: Required</span>
+                        )}
+                      </span>
+                      <input
+                        {...register("password")}
+                        type="text"
+                        className="text-[#2563EB] border rounded p-1"
+                        disabled={!regexPattern.test(usePassword.toString())}
+                      />
+                    </div>
+
+                    
+                    <div className="flex gap-2 items-center">
+                      <GlobeLock
+                        size={20}
+                        className="text-green-500 p-0.5 rounded bg-green-200"
+                      />
+                      <span className="text-[#2563EB]">
+                        Domain_name :
+                        {errors.domain_name && (
+                          <span className="text-red-500 ps-1">: Required</span>
+                        )}
+                      </span>
+                      <input
+                        {...register("domain_name")}
+                        type="text"
+                        className="text-[#2563EB] border rounded p-1"
+                        disabled={!regexPattern.test(useDomain.toString())}
+                      />
+                    </div> */} (console.log("No", e.currentTarget.value),

@@ -105,7 +105,6 @@ const UpdateMC = (data: IMachineAllByID) => {
     })
 }
 const DeleteTarget_Id = (data: { id: string, emp: string }) => {
- 
     return API.delete(`DeleteTarget_Id`, { data: data }).then(res => {
         if (res.statusText === "OK" && res.data.result) {
             toast.success("Success", toastOpt)

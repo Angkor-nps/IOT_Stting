@@ -57,10 +57,13 @@ const TargetPage = () => {
         setFactoryData(group)
         // console.log(groupBy(ss, 'factory'))
     }
+
     const fetchSetting = async (data: IMFG) => {
         const res: ILoadTarget[] = await TargetAPI.LoadSetting(data)
         setTargetData(res)
+        console.log(res);
     }
+    
     const GroupedTargetData = (data: ILoadTarget[], groupTargetBy: string) => {
         const groups = Object.entries(_.groupBy(data, groupTargetBy.toLowerCase())).map(m => ({
             name: m[0],
@@ -87,6 +90,7 @@ const TargetPage = () => {
             return
         }
     }, [watch("factory"), factoryData])
+
     const lines = useMemo(() => {
         setValue("line", "none")
         if (prods && watch("production") != 'none') {
@@ -116,10 +120,17 @@ const TargetPage = () => {
 
         })
         , [targetData])
+
+        useEffect(() => {
+            console.log('targetData:', targetData);
+            console.log('factoryData:', factoryData);
+            console.log('targetDataGrouped:', targetDataGrouped);
+        }, [targetData, factoryData, targetDataGrouped]);
+        
     return (
         <>
             <TargetContext.Provider value={value}>
-                <div className=" px-14 pb-4 flex-1 flex flex-col overflow-auto bg-blue-50 ">
+                <div className=" px-14 pb-4 flex-1 flex flex-col overflow-auto bg-blue-50">
                     <div className=" p-2 bg-blue-50">
                         <form onSubmit={handleSubmit(onSubmit)} className="flex items-end gap-x-1 mb-2">
                             <div id="factory" className=" lg:w-[10%]">

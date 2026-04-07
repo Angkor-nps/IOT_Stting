@@ -3,20 +3,20 @@ import { IMFG } from "../model/IMFG";
 import { Bounce, toast, ToastOptions } from 'react-toastify';
 import { ILoadConfig } from "../model/ILoadConfig";
 
-const API_URL_LOG = import.meta.env.VITE_API_URL_LOG,
-    API_KEY_LOG = import.meta.env.VITE_API_KEY_LOG,
-    API_VAl_LOG = import.meta.env.VITE_API_VALUE_LOG;
+const API_URL = import.meta.env.VITE_API_URL,
+    API_KEY = import.meta.env.VITE_API_KEY,
+    API_VAl = import.meta.env.VITE_API_VALUE;
     export const API = axios.create({
-        baseURL: API_URL_LOG + "IP",
+        baseURL: API_URL + "IP",
         headers: {
-            [API_KEY_LOG]: [API_VAl_LOG]
+            [API_KEY]: [API_VAl]
         }
     })
 
 
     export const toastOpt = {
         position: "top-right",
-        autoClose: 5000,
+        autoClose: 3000,
         hideProgressBar: false,
         closeOnClick: true,
         pauseOnHover: true,
@@ -25,6 +25,50 @@ const API_URL_LOG = import.meta.env.VITE_API_URL_LOG,
         theme: "light",
         transition: Bounce,
     } as ToastOptions
+
+    const LoadStation = () => {
+        return API.get("LoadStation").then(res => {
+            if (res.statusText === "OK" && res.data.result) {
+                return res.data.data
+            }
+            else {
+                return []
+            }
+        }).catch(ex => {
+            console.error(ex)
+            return []
+        })
+    }
+
+    const LoadType = (station: string) => {
+        return API.get(`LoadType?station=${station}`).then(res => {
+            if (res.statusText === "OK" && res.data.result) {
+                return res.data.data
+            }
+            else {
+                return []
+            }
+        }).catch(ex => {
+            console.error(ex)
+            return []
+        })
+    }
+
+
+    const LoadExtension = (station: string, type: string) => {
+        return API.get(`LoadExtension?station=${station}&types=${type}`).then(res => {
+            console.log(res)
+            if (res.statusText === "OK" && res.data.result) {
+                return res.data.data
+            }
+            else {
+                return []
+            }
+        }).catch(ex => {
+            console.error(ex)
+            return []
+        })
+    }
 
     const LoadPath = (data: IMFG) => {
         return API.get(`LoadPath?factory=${data.factory}&line=${data.line}&production=${data.production}`).then(res => {
@@ -97,6 +141,9 @@ const API_URL_LOG = import.meta.env.VITE_API_URL_LOG,
     }
 
     export default {
+        LoadType,
+        LoadExtension,
+        LoadStation,
         LoadPath,
         InsertPath,
         UpdatePath,

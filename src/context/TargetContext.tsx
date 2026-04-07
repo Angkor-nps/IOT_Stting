@@ -5,7 +5,7 @@ interface TargetContextProp {
     refreshTarget: () => void;
     setTargetDataSelect:(value :ILoadTarget)=>void;
     // setIsOpenModifyFrom: (value: boolean) => void;
-     setIsOpenDelForm: (value: boolean) => void;
+    setIsOpenDelForm: (value: boolean) => void;
     // setDataByID: React.Dispatch<React.SetStateAction<IMachineAllByID | undefined>>
 }
 export const TargetContext = createContext<TargetContextProp | undefined>(undefined)

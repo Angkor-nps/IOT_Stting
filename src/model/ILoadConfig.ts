@@ -1,6 +1,6 @@
 export interface ILoadConfig {
     emp: string;
-    Id: string;
+    id: string;
     factory: string;
     production: string; 
     line: string;

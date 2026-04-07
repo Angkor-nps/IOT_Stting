@@ -121,6 +121,7 @@ const MounterCTPage = () => {
             setIsOpenDelForm
         })
         , [targetData])
+        
     return (
         <>
             <CTMounterContext.Provider value={value}>

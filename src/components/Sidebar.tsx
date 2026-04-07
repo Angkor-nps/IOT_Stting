@@ -60,7 +60,6 @@ const Sidebar = () => {
 const Sidebar_component = () => {
     return (
         <>
-
             {/* transform -translate-x-full md:translate-x-0  transition-transform duration-150 ease-in*/}
             <div className="sidebar-header flex items-center justify-center px-4 py-4">
                 <div className="flex lg:flex-1 items-center gap-x-1">
@@ -116,7 +115,7 @@ const Sidebar_component = () => {
                             <span className="group-[.is-active]:text-blue-300" >
                                 <FileBox size={24} />
                             </span>
-                            <span className="ml-3 font-semibold">Config</span>
+                            <span className="ml-3 font-semibold">ConfigPath</span>
                         </NavLink>
                     </li>
 
